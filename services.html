@@ -1,0 +1,2003 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services | Al-Ameen Spark</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22></text></svg>">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* =============== CSS RESET & BASE STYLES =============== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #301807;
+            --secondary: #D0AF73;
+            --background: #EDE1D2;
+            --text-dark: #1a0d03;
+            --text-light: #5a4a3a;
+            --white: #ffffff;
+            --shadow: rgba(48, 24, 7, 0.08);
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+            --border-radius: 16px;
+            --section-spacing: 5rem;
+            --card-shadow: 0 10px 30px rgba(48, 24, 7, 0.1);
+            --gradient-primary: linear-gradient(135deg, #301807 0%, #4a2b1a 100%);
+            --gradient-secondary: linear-gradient(135deg, #D0AF73 0%, #E8C78F 100%);
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: var(--background);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* =============== RESPONSIVE NAVIGATION STYLES =============== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(237, 225, 210, 0.98);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(48, 24, 7, 0.1);
+            transform: translateY(0);
+            transition: var(--transition);
+            animation: slideDown 0.8s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        header.hidden {
+            transform: translateY(-100%);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Logo Styling */
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            position: relative;
+            z-index: 1002;
+        }
+
+        .logo::before {
+           background-image: ;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.2); opacity: 0.8; }
+        }
+
+        .tagline {
+            font-size: 0.75rem;
+            color: var(--secondary);
+            font-weight: 500;
+            margin-left: 0.5rem;
+            display: none;
+        }
+
+        /* Mobile Menu Button */
+        .mobile-menu-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--primary);
+            cursor: pointer;
+            z-index: 1001;
+            padding: 0.5rem;
+            transition: var(--transition);
+            border-radius: 8px;
+            display: block;
+        }
+
+        .mobile-menu-btn:hover {
+            background: rgba(48, 24, 7, 0.1);
+        }
+
+        /* Navigation Container */
+        nav {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 100%;
+            height: 100vh;
+            background: var(--gradient-primary);
+            padding: 5rem 2rem 2rem;
+            transition: var(--transition);
+            z-index: 1000;
+            overflow-y: auto;
+        }
+
+        nav.active {
+            right: 0;
+        }
+
+        /* Navigation Links */
+        .nav-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            padding-top: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--background);
+            font-size: 1.3rem;
+            font-weight: 500;
+            padding: 0.8rem 1rem;
+            position: relative;
+            display: block;
+            transform: translateX(-20px);
+            opacity: 0;
+            transition: transform 0.3s, opacity 0.3s;
+            border-radius: 8px;
+        }
+
+        nav.active .nav-links a {
+            transform: translateX(0);
+            opacity: 1;
+        }
+
+        nav.active .nav-links li:nth-child(1) a { transition-delay: 0.1s; }
+        nav.active .nav-links li:nth-child(2) a { transition-delay: 0.2s; }
+        nav.active .nav-links li:nth-child(3) a { transition-delay: 0.3s; }
+        nav.active .nav-links li:nth-child(4) a { transition-delay: 0.4s; }
+
+        .nav-links a:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 1rem;
+            width: 0;
+            height: 2px;
+            background-color: var(--secondary);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 40px;
+        }
+
+        /* Close Menu Button */
+        .close-menu {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: none;
+            border: none;
+            color: var(--background);
+            font-size: 1.8rem;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            z-index: 1001;
+        }
+
+        .close-menu:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Header CTA Button */
+        .header-cta {
+            display: none;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+            background: var(--gradient-primary);
+            color: var(--white);
+            padding: 0.8rem 1.5rem;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            font-size: 0.9rem;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 20px rgba(48, 24, 7, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(48, 24, 7, 0.3);
+        }
+
+        /* Desktop Navigation Styles */
+        @media (min-width: 768px) {
+            .header-container {
+                padding: 0 1.5rem;
+            }
+
+            .logo {
+                font-size: 1.8rem;
+            }
+
+            .tagline {
+                display: inline;
+                font-size: 0.85rem;
+            }
+
+            .mobile-menu-btn {
+                display: none;
+            }
+
+            nav {
+                position: static;
+                width: auto;
+                height: auto;
+                background: transparent;
+                padding: 0;
+                box-shadow: none;
+                overflow: visible;
+            }
+
+            .nav-links {
+                flex-direction: row;
+                gap: 1.5rem;
+                padding-top: 0;
+            }
+
+            .nav-links a {
+                color: var(--primary);
+                font-size: 1rem;
+                padding: 0.5rem 0;
+                transform: none;
+                opacity: 1;
+                background: transparent;
+            }
+
+            .nav-links a:hover {
+                background: transparent;
+            }
+
+            .nav-links a::after {
+                left: 0;
+                background-color: var(--secondary);
+            }
+
+            .nav-links a:hover::after {
+                width: 40px;
+            }
+
+            .close-menu {
+                display: none;
+            }
+
+            .header-cta {
+                display: block;
+                margin-left: 1.5rem;
+            }
+        }
+
+        @media (min-width: 992px) {
+            .header-container {
+                padding: 0;
+            }
+
+            .nav-links {
+                gap: 2rem;
+            }
+        }
+
+        /* Modal/Popup Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--background);
+            border-radius: var(--border-radius);
+            width: 100%;
+            max-width: 600px;
+            padding: 2.5rem;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            position: relative;
+            animation: slideUp 0.5s ease-out;
+            border: 1px solid rgba(48, 24, 7, 0.1);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 1.2rem;
+            right: 1.2rem;
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            color: var(--primary);
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            z-index: 1;
+        }
+
+        .close-modal:hover {
+            background: rgba(48, 24, 7, 0.1);
+        }
+
+        .modal h3 {
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid rgba(48, 24, 7, 0.2);
+            border-radius: 8px;
+            background: var(--white);
+            color: var(--text-dark);
+            font-family: inherit;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(208, 175, 115, 0.2);
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .modal-cta {
+            width: 100%;
+            margin-top: 1rem;
+        }
+
+        /* Rest of the styles remain the same... */
+        /* =============== HERO SECTION =============== */
+        .page-hero {
+            padding-top: 6rem;
+            padding-bottom: 4rem;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, rgba(237, 225, 210, 0.8) 0%, rgba(255, 255, 255, 0.9) 100%);
+        }
+
+        @media (min-width: 768px) {
+            .page-hero {
+                padding-top: 8rem;
+            }
+        }
+
+        .page-hero::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, var(--secondary) 0%, transparent 70%);
+            opacity: 0.1;
+            border-radius: 50%;
+            animation: pulse 8s infinite alternate;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            position: relative;
+            z-index: 1;
+            padding: 0 1.5rem;
+        }
+
+        .page-hero h1 {
+            font-size: 2.2rem;
+            animation: slideUp 0.8s ease-out;
+            margin-bottom: 1rem;
+        }
+
+        @media (min-width: 768px) {
+            .page-hero h1 {
+                font-size: 3rem;
+            }
+        }
+
+        @media (min-width: 992px) {
+            .page-hero h1 {
+                font-size: 3.5rem;
+            }
+        }
+
+        .page-hero p {
+            font-size: 1.1rem;
+            margin-bottom: 2.5rem;
+            animation: slideUp 0.8s ease-out 0.2s backwards;
+        }
+
+        @media (min-width: 768px) {
+            .page-hero p {
+                font-size: 1.2rem;
+            }
+        }
+
+        /* =============== SERVICES INTRO =============== */
+        .services-intro {
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3.5rem;
+            position: relative;
+            padding: 0 1.5rem;
+        }
+
+        .section-header h2 {
+            font-size: 1.8rem;
+        }
+
+        @media (min-width: 768px) {
+            .section-header h2 {
+                font-size: 2.2rem;
+            }
+        }
+
+        @media (min-width: 992px) {
+            .section-header h2 {
+                font-size: 2.5rem;
+            }
+        }
+
+        .section-header h2::after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .intro-content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .intro-content p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        /* =============== PACKAGES SECTION =============== */
+        .packages {
+            position: relative;
+        }
+
+        .packages-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            margin-top: 3rem;
+            padding: 0 1.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .packages-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1200px) {
+            .packages-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .package-card {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            padding: 2.5rem 2rem;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            border: 2px solid transparent;
+        }
+
+        @media (min-width: 768px) {
+            .package-card {
+                padding: 3rem 2.5rem;
+            }
+        }
+
+        .package-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(48, 24, 7, 0.15);
+            border-color: var(--secondary);
+        }
+
+        .package-badge {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: var(--gradient-secondary);
+            color: var(--primary);
+            padding: 0.5rem 1.2rem;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .package-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-primary);
+            color: var(--white);
+            font-weight: 800;
+            font-size: 1.3rem;
+            border-radius: 50%;
+            margin-bottom: 1.5rem;
+        }
+
+        .package-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        @media (min-width: 768px) {
+            .package-card h3 {
+                font-size: 1.6rem;
+            }
+        }
+
+        .package-for {
+            color: var(--secondary);
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .package-features {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .package-features li {
+            margin-bottom: 0.8rem;
+            padding-left: 1.8rem;
+            position: relative;
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        .package-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--secondary);
+            font-weight: bold;
+        }
+
+        .package-pricing {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: rgba(237, 225, 210, 0.3);
+            border-radius: 10px;
+        }
+
+        .price-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .country {
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 0.95rem;
+        }
+
+        .price {
+            font-weight: 700;
+            color: var(--secondary);
+            font-size: 1.1rem;
+        }
+
+        @media (min-width: 768px) {
+            .price {
+                font-size: 1.2rem;
+            }
+        }
+
+        .package-cta {
+            width: 100%;
+        }
+
+        /* =============== ACCORDION SECTION =============== */
+        .ala-carte {
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .accordion-container {
+            max-width: 900px;
+            margin: 3rem auto 0;
+            padding: 0 1.5rem;
+        }
+
+        .accordion-item {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            margin-bottom: 1rem;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(48, 24, 7, 0.1);
+            transition: var(--transition);
+        }
+
+        .accordion-item:hover {
+            box-shadow: 0 8px 25px rgba(48, 24, 7, 0.15);
+        }
+
+        .accordion-header {
+            padding: 1.5rem 1.5rem;
+            background: var(--gradient-primary);
+            color: var(--white);
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+        }
+
+        @media (min-width: 768px) {
+            .accordion-header {
+                padding: 1.8rem 2rem;
+                font-size: 1.2rem;
+            }
+        }
+
+        .accordion-header:hover {
+            background: linear-gradient(135deg, #4a2b1a 0%, #301807 100%);
+        }
+
+        .accordion-icon {
+            transition: var(--transition);
+        }
+
+        .accordion-item.active .accordion-icon {
+            transform: rotate(180deg);
+        }
+
+        .accordion-content {
+            padding: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .accordion-item.active .accordion-content {
+            padding: 1.5rem;
+            max-height: 1000px;
+        }
+
+        @media (min-width: 768px) {
+            .accordion-item.active .accordion-content {
+                padding: 2rem;
+            }
+        }
+
+        .service-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+
+        @media (min-width: 768px) {
+            .service-list {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .service-list li {
+            padding: 1rem 1.2rem;
+            background: rgba(237, 225, 210, 0.3);
+            border-radius: 8px;
+            color: var(--text-dark);
+            transition: var(--transition);
+            position: relative;
+            padding-left: 2.2rem;
+            font-size: 0.95rem;
+        }
+
+        @media (min-width: 768px) {
+            .service-list li {
+                padding: 1rem 1.5rem;
+                padding-left: 2.5rem;
+            }
+        }
+
+        .service-list li:hover {
+            background: rgba(208, 175, 115, 0.2);
+            transform: translateX(5px);
+        }
+
+        .service-list li::before {
+            content: '→';
+            position: absolute;
+            left: 1rem;
+            color: var(--secondary);
+            font-weight: bold;
+        }
+
+        /* =============== DISCLAIMER SECTION =============== */
+        .disclaimer {
+            background-color: rgba(237, 225, 210, 0.5);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            margin: 4rem 1.5rem;
+            text-align: center;
+            border-left: 5px solid var(--secondary);
+        }
+
+        @media (min-width: 768px) {
+            .disclaimer {
+                padding: 3rem;
+                max-width: 900px;
+                margin: 4rem auto;
+            }
+        }
+
+        .disclaimer h3 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+
+        @media (min-width: 768px) {
+            .disclaimer h3 {
+                font-size: 1.5rem;
+            }
+        }
+
+        .disclaimer p {
+            font-size: 1rem;
+            color: var(--text-dark);
+        }
+
+        @media (min-width: 768px) {
+            .disclaimer p {
+                font-size: 1.1rem;
+            }
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+            background-color: transparent;
+            color: var(--primary);
+            padding: 1rem 2rem;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            font-size: 1rem;
+            border: 2px solid var(--primary);
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            margin-top: 1.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .btn-secondary {
+                padding: 1.2rem 2.5rem;
+                font-size: 1.1rem;
+            }
+        }
+
+        .btn-secondary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-primary);
+            transition: 0.5s;
+            z-index: -1;
+        }
+
+        .btn-secondary:hover::before {
+            left: 0;
+        }
+
+        .btn-secondary:hover {
+            color: var(--white);
+            border-color: transparent;
+        }
+
+        /* =============== CTA SECTION =============== */
+        .services-cta {
+            text-align: center;
+            padding: 3rem 1.5rem;
+            background: var(--gradient-primary);
+            color: var(--white);
+            border-radius: var(--border-radius);
+            margin: 4rem 1.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @media (min-width: 768px) {
+            .services-cta {
+                padding: 4rem 2rem;
+                max-width: 900px;
+                margin: 4rem auto;
+            }
+        }
+
+        .services-cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23d0af73' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+            opacity: 0.3;
+        }
+
+        .services-cta h2 {
+            color: var(--white);
+            position: relative;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        @media (min-width: 768px) {
+            .services-cta h2 {
+                font-size: 2.2rem;
+            }
+        }
+
+        .services-cta h2::after {
+            background: var(--gradient-secondary);
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .services-cta p {
+            color: rgba(255, 255, 255, 0.85);
+            max-width: 600px;
+            margin: 0 auto 2.5rem;
+            position: relative;
+            font-size: 1rem;
+        }
+
+        @media (min-width: 768px) {
+            .services-cta p {
+                font-size: 1.1rem;
+            }
+        }
+
+        .services-cta .btn-primary {
+            background: var(--gradient-secondary);
+            color: var(--primary);
+            position: relative;
+        }
+
+        /* =============== FOOTER =============== */
+        footer {
+            background: var(--gradient-primary);
+            color: var(--background);
+            padding: 4rem 0 2rem;
+            position: relative;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffffff' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+            position: relative;
+            padding: 0 1.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .footer-content {
+                grid-template-columns: repeat(3, 1fr);
+                max-width: 1200px;
+                margin: 0 auto 3rem;
+            }
+        }
+
+        .footer-about p {
+            color: rgba(237, 225, 210, 0.8);
+        }
+
+        .footer-links h4, .footer-legal h4 {
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+        }
+
+        .footer-links ul, .footer-legal ul {
+            list-style: none;
+        }
+
+        .footer-links li, .footer-legal li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a, .footer-legal a {
+            color: rgba(237, 225, 210, 0.8);
+            display: inline-block;
+            transition: var(--transition);
+            padding: 0.2rem 0;
+        }
+
+        .footer-links a:hover, .footer-legal a:hover {
+            color: var(--secondary);
+            transform: translateX(5px);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1.2rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: var(--background);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .social-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-secondary);
+            transition: var(--transition);
+            z-index: 0;
+        }
+
+        .social-link:hover::before {
+            left: 0;
+        }
+
+        .social-link:hover {
+            color: var(--primary);
+            transform: translateY(-3px) rotate(5deg);
+        }
+
+        .social-link i {
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(237, 225, 210, 0.2);
+            padding-top: 2rem;
+            text-align: center;
+            color: rgba(237, 225, 210, 0.6);
+            font-size: 0.9rem;
+            position: relative;
+            padding: 0 1.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .footer-bottom {
+                max-width: 1200px;
+                margin: 0 auto;
+            }
+        }
+
+        /* =============== ANIMATIONS =============== */
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 0.1;
+            }
+            50% {
+                transform: scale(1.05);
+                opacity: 0.15;
+            }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* =============== LOADING ANIMATION =============== */
+        .loading {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--background);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.5s, visibility 0.5s;
+        }
+
+        .loading.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .spark {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-secondary);
+            border-radius: 50%;
+            position: relative;
+            animation: pulse 1.5s infinite;
+        }
+
+        .spark::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            background: var(--gradient-secondary);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: pulse 1.5s infinite 0.5s;
+        }
+
+        /* Container styles */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        section {
+            padding: var(--section-spacing) 0;
+            position: relative;
+        }
+
+        @media (max-width: 768px) {
+            section {
+                padding: 3rem 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- =============== LOADING SCREEN =============== -->
+    <div class="loading" id="loading">
+        <div class="spark"></div>
+    </div>
+
+    <!-- =============== MODAL/POPUP =============== -->
+    <div class="modal" id="serviceModal">
+        <div class="modal-content">
+            <button class="close-modal" id="closeModal">&times;</button>
+            <h3>Request Service Package</h3>
+       <form id="serviceForm" action="https://formsubmit.co/044a0e78e1d31d03b244db85dd44c808" method="POST">
+
+
+    <!-- ===== FormSubmit Configuration ===== -->
+    <input type="hidden" name="_subject" value="New Service Request">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_captcha" value="false">
+    <input type="hidden" name="_replyto" value="%email">
+    <input type="hidden" name="_next" value="https://alameenspark.netlify.app/services?success=true">
+
+    <!-- ===== User Inputs ===== -->
+    <div class="form-group">
+        <label for="name">Full Name *</label>
+        <input type="text" id="name" name="name" required placeholder="Enter your full name">
+    </div>
+
+    <div class="form-group">
+        <label for="email">Email Address *</label>
+        <input type="email" id="email" name="email" required placeholder="Enter your email">
+    </div>
+
+    <div class="form-group">
+        <label for="phone">Phone Number *</label>
+        <input type="tel" id="phone" name="phone" required placeholder="Enter your phone number">
+    </div>
+
+    <div class="form-group">
+        <label for="package">Package / Service *</label>
+        <select id="package" name="package" required>
+            <option value="">Select a package or service</option>
+            <option value="Starter Pack">Starter Pack</option>
+            <option value="Growth Engine">Growth Engine</option>
+            <option value="Empire Builder">Empire Builder</option>
+            <option value="Legacy Partner">Legacy Partner</option>
+            <option value="Dominance Moat">Dominance Moat</option>
+            <option value="Custom Request">Custom Request</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label for="budget">Budget Range *</label>
+        <select id="budget" name="budget" required>
+            <option value="">Select budget range</option>
+            <option value="₦25,000 – ₦75,000">₦25,000 – ₦75,000</option>
+            <option value="₦450,000 – ₦900,000">₦450,000 – ₦900,000</option>
+            <option value="₦1.5M – ₦4.5M">₦1.5M – ₦4.5M</option>
+            <option value="₦8M – ₦25M">₦8M – ₦25M</option>
+            <option value="₦50M+">₦50M+</option>
+            <option value="$150 – $450">$150 – $450</option>
+            <option value="$2,500 – $5,500">$2,500 – $5,500</option>
+            <option value="$8,000 – $25,000">$8,000 – $25,000</option>
+            <option value="$45,000 – $150,000">$45,000 – $150,000</option>
+            <option value="$250,000+">$250,000+</option>
+            <option value="Custom Budget">Custom Budget</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label for="description">Project Description *</label>
+        <textarea id="description"
+                  name="description"
+                  required
+                  placeholder="Describe your project, goals, timeline, and any specific requirements..."></textarea>
+    </div>
+
+    <button type="submit" class="btn-primary modal-cta">
+        Submit Request
+    </button>
+
+</form>
+
+        </div>
+    </div>
+
+    <!-- =============== HEADER & NAVIGATION =============== -->
+    <header id="mainHeader">
+        <div class="header-container">
+           <a href="index.html" class="logo">
+                <img src="./image/1000063446-removebg-preview.png" style="width: 130px;" alt="">
+            </a>
+
+            <button class="mobile-menu-btn" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <nav id="mainNav">
+                <button class="close-menu" id="closeMenu">
+                    <i class="fas fa-times"></i>
+                </button>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="services.html" class="active">Services</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+
+            <button class="btn-primary header-cta" id="openModalHeader">Request a Service</button>
+        </div>
+    </header>
+
+    <main>
+        <!-- =============== HERO SECTION =============== -->
+        <!-- <section class="page-hero" id="home">
+            <div class="container hero-content">
+                <h1>Our Services</h1>
+                <p>Comprehensive digital solutions designed to ignite growth and build lasting brand dominance.</p>
+            </div>
+        </section> -->
+
+        <!-- =============== SERVICES INTRO =============== -->
+        <section class="services-intro">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Our Services</h2>
+                </div>
+                
+                <div class="intro-content fade-in">
+                    <p>We offer both structured growth packages and flexible service-by-service engagements. Whether you're a startup looking for comprehensive support or an established business needing specific expertise, we have the right solution for you.</p>
+                    <p>If your needs are unique or outside listed services, you can submit a custom request. Our team will review and create a tailored solution that meets your specific requirements.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- =============== STANDARD PACKAGES =============== -->
+        <section class="packages">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Standard Growth Packages</h2>
+                </div>
+                
+                <div class="packages-grid">
+                    <!-- Package 1: Starter Pack -->
+                    <div class="package-card fade-in">
+                        <div class="package-number">1</div>
+                        <!-- <div class="package-badge">Popular</div> -->
+                        <h3>Starter Pack</h3>
+                        <span class="package-for">Best for: Small local businesses</span>
+                        
+                        <ul class="package-features">
+                            <li>Google Business Profile domination</li>
+                            <li>10 SEO-optimized posts</li>
+                            <li>WhatsApp landing page</li>
+                            <li>30-day support & ranking guarantee</li>
+                        </ul>
+                        
+                        <div class="package-pricing">
+                            <div class="price-item">
+                                <span class="country">Nigeria:</span>
+                                <span class="price">₦25,000 – ₦75,000+</span>
+                            </div>
+                            <div class="price-item">
+                                <span class="country">International:</span>
+                                <span class="price">$150 – $450</span>
+                            </div>
+                        </div>
+                        
+                        <button class="btn-primary package-cta" data-package="Starter Pack">Request This Package</button>
+                    </div>
+                    
+                    <!-- Package 2: Growth Engine -->
+                    <div class="package-card fade-in">
+                        <div class="package-number">2</div>
+                         <div class="package-badge">Popular</div>
+                        <h3>Growth Engine</h3>
+                        <span class="package-for">Best for: Growing SMBs & early-stage startups</span>
+                        
+                        <ul class="package-features">
+                            <li>Full website development</li>
+                            <li>Complete brand kit</li>
+                            <li>30 content assets</li>
+                            <li>SEO foundation setup</li>
+                            <li>Email automation system</li>
+                            <li>Monthly content calendar</li>
+                            <li>Social media management</li>
+                        </ul>
+                        
+                        <div class="package-pricing">
+                            <div class="price-item">
+                                <span class="country">Nigeria:</span>
+                                <span class="price">₦450,000 – ₦900,000+</span>
+                            </div>
+                            <div class="price-item">
+                                <span class="country">International:</span>
+                                <span class="price">$2,500 – $5,500</span>
+                            </div>
+                        </div>
+                        
+                        <button class="btn-primary package-cta" data-package="Growth Engine">Request This Package</button>
+                    </div>
+                    
+                    <!-- Package 3: Empire Builder -->
+                    <div class="package-card fade-in">
+                        <div class="package-number">3</div>
+                        <h3>Empire Builder</h3>
+                        <span class="package-for">Best for: Mid-stage startups & events</span>
+                        
+                        <ul class="package-features">
+                            <li>Everything in Growth Engine</li>
+                            <li>Paid ads management</li>
+                            <li>Community system development</li>
+                            <li>Event launch & amplification</li>
+                            <li>6-month strategic partnership</li>
+                        </ul>
+                        
+                        <div class="package-pricing">
+                            <div class="price-item">
+                                <span class="country">Nigeria:</span>
+                                <span class="price">₦1.5M – ₦4.5M+</span>
+                            </div>
+                            <div class="price-item">
+                                <span class="country">International:</span>
+                                <span class="price">$8,000 – $25,000</span>
+                            </div>
+                        </div>
+                        
+                        <button class="btn-primary package-cta" data-package="Empire Builder">Request This Package</button>
+                    </div>
+                    
+                    <!-- Package 4: Legacy Partner -->
+                    <div class="package-card fade-in">
+                        <div class="package-number">4</div>
+                        <h3>Legacy Partner</h3>
+                        <span class="package-for">Best for: Funded startups</span>
+                        
+                        <ul class="package-features">
+                            <li>Enterprise website development</li>
+                            <li>Global SEO strategy</li>
+                            <li>Investor relations systems</li>
+                            <li>C-suite personal branding</li>
+                            <li>Dedicated team (9–12 months)</li>
+                        </ul>
+                        
+                        <div class="package-pricing">
+                            <div class="price-item">
+                                <span class="country">Nigeria:</span>
+                                <span class="price">₦8M – ₦25M+</span>
+                            </div>
+                            <div class="price-item">
+                                <span class="country">International:</span>
+                                <span class="price">$45,000 – $150,000</span>
+                            </div>
+                        </div>
+                        
+                        <button class="btn-primary package-cta" data-package="Legacy Partner">Request This Package</button>
+                    </div>
+                    
+                    <!-- Package 5: Dominance Moat -->
+                    <div class="package-card fade-in">
+                        <div class="package-number">5</div>
+                        <h3>Dominance Moat</h3>
+                        <span class="package-for">Best for: Corporates & institutions</span>
+                        
+                        <ul class="package-features">
+                            <li>Complete digital ecosystem overhaul</li>
+                            <li>Regulatory compliance branding</li>
+                            <li>Board advisory services</li>
+                            <li>Multi-year retainer agreement</li>
+                            <li>Optional equity agreements</li>
+                        </ul>
+                        
+                        <div class="package-pricing">
+                            <div class="price-item">
+                                <span class="country">Nigeria:</span>
+                                <span class="price">₦50M+</span>
+                            </div>
+                            <div class="price-item">
+                                <span class="country">International:</span>
+                                <span class="price">$250,000+</span>
+                            </div>
+                        </div>
+                        
+                        <button class="btn-primary package-cta" data-package="Dominance Moat">Request This Package</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =============== À-LA-CARTE SERVICES =============== -->
+        <section class="ala-carte">
+            <div class="container">
+                <div class="section-header">
+                    <h2>À-La-Carte Services</h2>
+                </div>
+                
+                <div class="accordion-container">
+                    <!-- Branding Accordion -->
+                    <div class="accordion-item fade-in">
+                        <div class="accordion-header">
+                            <span>Branding</span>
+                            <span class="accordion-icon"><i class="fas fa-chevron-down"></i></span>
+                        </div>
+                        <div class="accordion-content">
+                            <ul class="service-list">
+                                <li>Brand Strategy & Positioning</li>
+                                <li>Logo Design & Visual Identity</li>
+                                <li>Brand Voice & Messaging</li>
+                                <li>Brand Guidelines Development</li>
+                                <li>Rebranding Services</li>
+                                <li>Personal Branding for Executives</li>
+                                <li>Employer Branding</li>
+                                <li>Brand Audit & Health Check</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- Website & Tech Accordion -->
+                    <div class="accordion-item fade-in">
+                        <div class="accordion-header">
+                            <span>Website & Tech</span>
+                            <span class="accordion-icon"><i class="fas fa-chevron-down"></i></span>
+                        </div>
+                        <div class="accordion-content">
+                            <ul class="service-list">
+                                <li>Website Design & Development</li>
+                                <li>E-commerce Solutions</li>
+                                <li>Web App Development</li>
+                                <li>Mobile App Development</li>
+                                <li>UI/UX Design</li>
+                                <li>Website Maintenance & Support</li>
+                                <li>SEO Optimization</li>
+                                <li>Website Speed Optimization</li>
+                                <li>Hosting & Domain Management</li>
+                                <li>API Integration</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- Social Media Accordion -->
+                    <div class="accordion-item fade-in">
+                        <div class="accordion-header">
+                            <span>Social Media</span>
+                            <span class="accordion-icon"><i class="fas fa-chevron-down"></i></span>
+                        </div>
+                        <div class="accordion-content">
+                            <ul class="service-list">
+                                <li>Social Media Strategy</li>
+                                <li>Content Creation & Management</li>
+                                <li>Community Management</li>
+                                <li>Social Media Advertising</li>
+                                <li>Influencer Marketing</li>
+                                <li>Social Media Analytics</li>
+                                <li>Social Media Training</li>
+                                <li>Crisis Management</li>
+                                <li>Social Media Audit</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- Campaigns & Events Accordion -->
+                    <div class="accordion-item fade-in">
+                        <div class="accordion-header">
+                            <span>Campaigns & Events</span>
+                            <span class="accordion-icon"><i class="fas fa-chevron-down"></i></span>
+                        </div>
+                        <div class="accordion-content">
+                            <ul class="service-list">
+                                <li>Digital Campaign Strategy</li>
+                                <li>Product Launch Campaigns</li>
+                                <li>Event Marketing & Promotion</li>
+                                <li>Email Marketing Campaigns</li>
+                                <li>Retargeting Campaigns</li>
+                                <li>PR & Media Relations</li>
+                                <li>Crowdfunding Campaigns</li>
+                                <li>Partnership Activations</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- Community, PR & Growth Accordion -->
+                    <div class="accordion-item fade-in">
+                        <div class="accordion-header">
+                            <span>Community, PR & Growth</span>
+                            <span class="accordion-icon"><i class="fas fa-chevron-down"></i></span>
+                        </div>
+                        <div class="accordion-content">
+                            <ul class="service-list">
+                                <li>Community Building Strategy</li>
+                                <li>PR Strategy & Execution</li>
+                                <li>Growth Hacking</li>
+                                <li>Content Marketing</li>
+                                <li>Lead Generation</li>
+                                <li>Customer Retention Strategy</li>
+                                <li>Market Research & Analysis</li>
+                                <li>Competitive Analysis</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =============== DISCLAIMER =============== -->
+        <section class="disclaimer">
+            <div class="container">
+                <h3>Custom Solutions Available</h3>
+                <p>Not all services are listed here. If you require a custom solution, additional features, or specialized execution, please submit a request with your requirements. Our team will review and respond accordingly with a tailored proposal.</p>
+                <button class="btn-secondary" id="openCustomModal">Submit Custom Request</button>
+            </div>
+        </section>
+
+        <!-- =============== CTA SECTION =============== -->
+        <section class="services-cta" id="contact">
+            <div class="container">
+                <h2>Ready to Transform Your Business?</h2>
+                <p>Choose a growth package or request a custom solution tailored to your specific needs and goals.</p>
+                <button class="btn-primary" id="openModalCTA">👉 Request a Service</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- =============== FOOTER =============== -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <!-- About Column -->
+                <div class="footer-about">
+                    <h4>About Al-Ameen Spark</h4>
+                    <p>Al-Ameen Spark is a registered digital marketing and growth agency based in Ilorin, Nigeria, operating fully remotely to serve clients across Africa and the world. We help businesses build strong digital foundations and achieve measurable growth through strategy, creativity, and technology.</p>
+                    
+                    <div class="social-links">
+                        <a href="https://www.linkedin.com/company/al-ameen-spark/" class="social-link" target="_blank" aria-label="LinkedIn">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="https://www.instagram.com/alameenspark" class="social-link" target="_blank" aria-label="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://x.com/AmeenSpark" class="social-link" target="_blank" aria-label="X">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="https://www.facebook.com/share/16mjBrupUs/" class="social-link" target="_blank" aria-label="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="https://www.tiktok.com/@alameenspark" class="social-link" target="_blank" aria-label="TikTok">
+                            <i class="fab fa-tiktok"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Quick Links Column -->
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Legal Links Column -->
+                <div class="footer-legal">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="https://docs.google.com/document/d/1nKpxjvpXlHF7SUbRenUYsO6WIqrDZAynkZZ1oPCc1xE/edit" target="_blank">Terms of Service</a></li>
+                        <li><a href="https://docs.google.com/document/d/1xx77cXwW0_lK9m419PRzGmGT6zm0ixQ3BQ_CjzKxM48/edit" target="_blank">Privacy Policy</a></li>
+                        <li><a href="https://docs.google.com/document/d/1ceblBfpRwGjYDCV_MK-DDKvf7Ov07TuoQAQAF-3wmaE/edit" target="_blank">Copyright Policy</a></li>
+                        <li><a href="https://docs.google.com/document/d/1pcx3kfQyiDqvkxHgkeha8zdeIALCBr0Xb9j_wlFtc-o/edit" target="_blank">Refund Policy</a></li>
+                        <li><a href="https://docs.google.com/document/d/1UGgdEo5EB3sdV4pqf6tAP9Q-HxloaslPmWpL5wp_7AY/edit" target="_blank">Cookie Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>© Al-Ameen Spark. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =============== JAVASCRIPT =============== -->
+    <script>
+        // Loading screen
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loading').classList.add('hidden');
+            }, 1000);
+        });
+
+        // Mobile menu toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const closeMenu = document.getElementById('closeMenu');
+        const mainNav = document.getElementById('mainNav');
+        const navLinks = document.querySelectorAll('.nav-links a');
+        
+        menuToggle.addEventListener('click', () => {
+            mainNav.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            menuToggle.style.display = 'none';
+        });
+        
+        closeMenu.addEventListener('click', () => {
+            mainNav.classList.remove('active');
+            document.body.style.overflow = 'auto';
+            menuToggle.style.display = 'block';
+        });
+        
+        // Close menu when clicking on a link
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mainNav.classList.remove('active');
+                document.body.style.overflow = 'auto';
+                menuToggle.style.display = 'block';
+            });
+        });
+
+        // Close menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (mainNav.classList.contains('active') && 
+                !mainNav.contains(e.target) && 
+                !menuToggle.contains(e.target)) {
+                mainNav.classList.remove('active');
+                document.body.style.overflow = 'auto';
+                menuToggle.style.display = 'block';
+            }
+        });
+
+        // Handle window resize
+        window.addEventListener('resize', () => {
+            if (window.innerWidth >= 768) {
+                mainNav.classList.remove('active');
+                document.body.style.overflow = 'auto';
+                menuToggle.style.display = 'none';
+            } else {
+                menuToggle.style.display = 'block';
+            }
+        });
+
+        // Set initial state based on screen size
+        if (window.innerWidth >= 768) {
+            menuToggle.style.display = 'none';
+        }
+
+        // Modal functionality
+        const serviceModal = document.getElementById('serviceModal');
+        const openModalButtons = document.querySelectorAll('#openModalHeader, #openModalCTA, #openCustomModal');
+        const packageButtons = document.querySelectorAll('.package-cta');
+        const closeModalButton = document.getElementById('closeModal');
+        const serviceForm = document.getElementById('serviceForm');
+        const packageSelect = document.getElementById('package');
+
+        // Open modal for general requests
+        openModalButtons.forEach(button => {
+            button.addEventListener('click', (e) => {
+                if (e.target.id === 'openCustomModal') {
+                    packageSelect.value = 'Custom Request';
+                }
+                serviceModal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+        });
+
+        // Open modal for specific packages
+        packageButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const packageName = button.getAttribute('data-package');
+                packageSelect.value = packageName;
+                
+                // Set budget based on package
+                const budgetMap = {
+                    'Starter Pack': '₦25,000 – ₦75,000',
+                    'Growth Engine': '₦450,000 – ₦900,000',
+                    'Empire Builder': '₦1.5M – ₦4.5M',
+                    'Legacy Partner': '₦8M – ₦25M',
+                    'Dominance Moat': '₦50M+'
+                };
+                
+                const budgetSelect = document.getElementById('budget');
+                if (budgetMap[packageName]) {
+                    budgetSelect.value = budgetMap[packageName];
+                }
+                
+                serviceModal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+        });
+
+        // Close modal
+        closeModalButton.addEventListener('click', () => {
+            serviceModal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        });
+
+        // Close modal when clicking outside
+        serviceModal.addEventListener('click', (e) => {
+            if (e.target === serviceModal) {
+                serviceModal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // Form submission (FormSubmit.co)
+serviceForm.addEventListener('submit', () => {
+    // Let the form submit normally to FormSubmit
+    setTimeout(() => {
+        alert('Thank you! Your request has been sent successfully.');
+        serviceForm.reset();
+        serviceModal.classList.remove('active');
+        document.body.style.overflow = 'auto';
+    }, 500);
+});
+
+        // Accordion functionality
+        const accordionItems = document.querySelectorAll('.accordion-item');
+        
+        accordionItems.forEach(item => {
+            const header = item.querySelector('.accordion-header');
+            
+            header.addEventListener('click', () => {
+                // Close other accordion items
+                accordionItems.forEach(otherItem => {
+                    if (otherItem !== item && otherItem.classList.contains('active')) {
+                        otherItem.classList.remove('active');
+                        const content = otherItem.querySelector('.accordion-content');
+                        content.style.maxHeight = null;
+                    }
+                });
+                
+                // Toggle current item
+                item.classList.toggle('active');
+                const content = item.querySelector('.accordion-content');
+                
+                if (item.classList.contains('active')) {
+                    content.style.maxHeight = content.scrollHeight + 'px';
+                } else {
+                    content.style.maxHeight = null;
+                }
+            });
+        });
+
+        // Header scroll behavior
+        let lastScroll = 0;
+        const header = document.getElementById('mainHeader');
+        
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            
+            if (currentScroll <= 0) {
+                header.classList.remove('hidden');
+                return;
+            }
+            
+            if (currentScroll > lastScroll && !header.classList.contains('hidden')) {
+                // Scrolling down
+                header.classList.add('hidden');
+            } else if (currentScroll < lastScroll && header.classList.contains('hidden')) {
+                // Scrolling up
+                header.classList.remove('hidden');
+            }
+            
+            lastScroll = currentScroll;
+        });
+
+        // Scroll animation for elements
+        const fadeElements = document.querySelectorAll('.fade-in');
+        
+        const appearOnScroll = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    appearOnScroll.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        });
+        
+        fadeElements.forEach(element => {
+            appearOnScroll.observe(element);
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    const headerHeight = header.offsetHeight;
+                    const targetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset - headerHeight;
+                    
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Add hover effect to package cards
+        document.querySelectorAll('.package-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+
+        // Add click animation to buttons
+        document.querySelectorAll('.btn-primary, .btn-secondary').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                // Create ripple effect
+                const ripple = document.createElement('span');
+                const rect = this.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                const x = e.clientX - rect.left - size / 2;
+                const y = e.clientY - rect.top - size / 2;
+                
+                ripple.style.cssText = `
+                    position: absolute;
+                    border-radius: 50%;
+                    background: rgba(255, 255, 255, 0.7);
+                    transform: scale(0);
+                    animation: ripple 0.6s linear;
+                    width: ${size}px;
+                    height: ${size}px;
+                    top: ${y}px;
+                    left: ${x}px;
+                `;
+                
+                this.appendChild(ripple);
+                
+                setTimeout(() => {
+                    ripple.remove();
+                }, 600);
+            });
+        });
+
+        // Add to style for ripple effect
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes ripple {
+                to {
+                    transform: scale(4);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Logo sparkle animation
+        const logo = document.querySelector('.logo');
+        setInterval(() => {
+            logo.style.animation = 'none';
+            setTimeout(() => {
+                logo.style.animation = '';
+            }, 10);
+        }, 5000);
+    </script>
+
+    <!-- =============== TAWK.TO CHATBOT =============== -->
+    <script type="text/javascript">
+        var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+        (function(){
+        var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+        s1.async=true;
+        s1.src='https://embed.tawk.to/6954f87d442844197c21ee21/1jdpulb8l';
+        s1.charset='UTF-8';
+        s1.setAttribute('crossorigin','*');
+        s0.parentNode.insertBefore(s1,s0);
+        })();
+    </script>
+</body>
+</html>
